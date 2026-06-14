@@ -93,7 +93,9 @@ func make_attempt(m *model) {
 		} else {
 			colors[idx] = COLOR_GRAY
 		}
-		m.keyboard[ch-'A'] = colors[idx]
+		if(m.keyboard[ch-'A'] < colors[idx]) {
+			m.keyboard[ch-'A'] = colors[idx]
+		}
 	}
 	
 	m.attempts_colors = append(m.attempts_colors, colors)
